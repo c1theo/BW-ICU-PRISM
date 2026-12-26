@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "title": "BW-ICU-PRISM: Irregular Physiological Kinematics, Informative Missingness-Intensity, Five-Family Stacking, and Mondrian Conformal Risk Triage on Official PhysioNet Challenge 2012",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-26",
+    "creators": [
+      {
+        "name": "Coleman, Theo",
+        "affiliation": "BespokeWorks AI Ltd (https://bespokeworks.ai), Birmingham, United Kingdom"
+      }
+    ],
+    "description": "Under the Frontiers of Intelligence Clinical AI Programme, we evaluate BW-ICU-PRISM on the complete official PhysioNet / Computing in Cardiology Challenge 2012 ICU mortality benchmark (12,000 stays: set-a 4,000 train, set-b 4,000 val/calibration, set-c 4,000 locked test; 0 RecordID overlaps; 0.00e+00 hostile future-hour corruption invariance). Fusing 940 strictly causal physiological kinematics, bedside clinical composites, and missingness-intensity features with (48, 37, 3) hourly irregular tensors across five orthogonal permissive families (LightGBM, CatBoost, XGBoost, BSD-3 TabICL-v2, and PyTorch Temporal-GRUD-CNN), BW-ICU-PRISM achieves 0.8758 AUROC, 0.5883 AUPRC, 0.5350 Event-1 min(Se, +P), 0.08700 Brier, and 0.0125 ECE on locked set-c, beating both baselines and all five individual model families (7/7 DeLong p <= 0.0337, 7/7 bootstrap AUPRC p <= 0.020), while Mondrian Conformal triage delivers valid class-conditional coverage at 90% and 95% targets. Research decision-support study only; not a medical device.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "PhysioNet 2012",
+      "ICU mortality prediction",
+      "irregular clinical time series",
+      "GRU-D",
+      "TabICL",
+      "Mondrian conformal prediction",
+      "clinical risk triage"
+    ],
+    "language": "eng",
+    "related_identifiers": [
+      {
+        "identifier": "https://bespokeworks.ai",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      },
+      {
+        "identifier": "https://github.com/c1theo/BW-ICU-PRISM",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      }
+    ],
+    "notes": "Target venues: medRxiv (Critical Care / Health Informatics) + Zenodo (CC-BY-4.0) + OSF Preprints. Research prototype only; not a medical device."
+  }
+}

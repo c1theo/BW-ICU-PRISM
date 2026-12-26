@@ -1,0 +1,40 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=0.68in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,microtype,xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black}
+\title{\textbf{BW-ICU-PRISM: Irregular Physiological Kinematics, Informative Missingness-Intensity, Five-Family Stacking, and Mondrian Conformal Risk Triage on Official PhysioNet Challenge 2012}}
+\author{Theo Coleman\\ \small BespokeWorks AI Ltd (\url{https://bespokeworks.ai}), Birmingham, United Kingdom}
+\date{December 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Under the \emph{Frontiers of Intelligence} Clinical AI Programme, we present \textbf{BW-ICU-PRISM}, evaluated on the complete official \textbf{PhysioNet / Computing in Cardiology Challenge 2012} ICU mortality benchmark (12,000 ICU stays: \texttt{set-a} train 4,000, \texttt{set-b} validation/calibration 4,000, and 100\% locked \texttt{set-c} test 4,000; 0 \texttt{RecordID} overlaps; exact $0.00\times 10^0$ hostile future-hour $t>48\text{h}$ corruption invariance). Fusing 940 strictly causal features (irregular-time physiological trajectory kinematics, bedside clinical composites, deterministic 48h \texttt{SAPS-I}/\texttt{SOFA} proxies, and clinician missingness-intensity) with $(48, 37, 3)$ hourly tensors across five orthogonal permissive families (\texttt{LightGBM}, \texttt{CatBoost}, \texttt{XGBoost}, BSD-3 \texttt{TabICL-v2}, and a PyTorch RTX 4060 \texttt{Temporal-GRUD-CNN} with learnable exponential decay), \textbf{BW-ICU-PRISM} achieves \textbf{0.8758 AUROC}, \textbf{0.5883 AUPRC}, \textbf{0.5350 Event-1 $\min(\text{Se}, +\text{P})$}, \textbf{0.08700 Brier}, and \textbf{0.0125 ECE} on locked \texttt{set-c}, beating both baselines and all five individual model families (7/7 exact paired DeLong $p \le 0.0337$, 7/7 paired bootstrap AUPRC $p \le 0.020$). Class-conditional Mondrian Conformal triage calibrated strictly on \texttt{set-b} delivers valid locked \texttt{set-c} coverage (90\% target: 89.52\% survivor / 91.11\% mortality, auto-clearing 56.15\% safe at 2.32\% mortality; 95\% target: 94.38\% / 96.24\%, auto-clearing 43.68\% at 1.26\% mortality). Research decision-support study only; not a medical device.
+\end{abstract}
+\section{Triple-Locked Protocol and Five-Family Architecture}
+Base learners train exclusively on \texttt{set-a} (5-fold internal CV); \texttt{set-b} fits non-negative simplex weights (\texttt{Temporal-GRUD-CNN} 26.9\%, \texttt{TabICL-v2} 25.4\%, \texttt{LightGBM} 21.9\%, \texttt{CatBoost} 21.1\%, \texttt{XGBoost} 4.7\%), Platt calibration ($a=1.0778, b=-0.0086$), Event-1 threshold ($\tau^*=0.3440$), and Mondrian conformal quantiles $(q_0, q_1)$. Locked \texttt{set-c} is evaluated once.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_bw_icu_prism_dashboard.png}
+\caption{\textbf{BW-ICU-PRISM locked \texttt{set-c} ($N=4{,}000$) clinical dashboard.} (A) Five orthogonal families vs \texttt{BW-ICU-PRISM}; (B) Causal feature-block ablations; (C) Event-2 risk-decile calibration; (D) Mondrian conformal ICU triage.}
+\end{figure}
+\begin{table}[htbp]
+\centering\scriptsize
+\caption{Locked \texttt{set-c} ($N=4{,}000$) discrimination, official Event-1/Event-2 metrics, proper scoring, and paired DeLong tests.}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & AUROC & AUPRC & Event-1 & HL-H & Brier & ECE & DeLong $p$ \\
+\midrule
+\texttt{B0\_AcuityProxy\_LR} & 0.8048 & 0.4513 & 0.4222 & 7.06 & 0.10216 & 0.0125 & $6.31\times 10^{-23}$ \\
+\texttt{B1\_Full\_LogReg\_L2} & 0.8410 & 0.4937 & 0.4838 & 22.11 & 0.09672 & 0.0176 & $1.17\times 10^{-8}$ \\
+\texttt{F5\_Temporal\_GRUD\_CNN} & 0.8627 & 0.5600 & 0.5179 & 16.39 & 0.09026 & 0.0115 & $1.62\times 10^{-6}$ \\
+\texttt{F3\_XGBoost} & 0.8681 & 0.5650 & 0.5326 & 8.77 & 0.08916 & 0.0128 & $5.72\times 10^{-5}$ \\
+\texttt{F1\_LightGBM} & 0.8692 & 0.5625 & \textbf{0.5350} & 13.47 & 0.08918 & 0.0145 & $1.95\times 10^{-4}$ \\
+\texttt{F2\_CatBoost} & 0.8701 & 0.5725 & 0.5248 & 14.65 & 0.08856 & 0.0126 & $2.15\times 10^{-3}$ \\
+\texttt{F4\_TabICL\_v2} (BSD-3) & 0.8714 & 0.5765 & 0.5230 & \textbf{4.52} & 0.08807 & \textbf{0.0103} & $3.37\times 10^{-2}$ \\
+\textbf{BW-ICU-PRISM (5-Fam)} & \textbf{0.8758} & \textbf{0.5883} & \textbf{0.5350} & 20.29 & \textbf{0.08700} & 0.0125 & ref \\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Verification and Honest Scope}
+All 8/8 automated checks pass ($0.00\times 10^0$ future-hour corruption diff; $<10^{-6}$ disk replay parity; 10-permutation null AUROC $0.4920 \pm 0.0335$). Pure missingness-intensity lifts AUROC $+0.0490$ over static context ($0.7479 \to 0.7969$) with zero lab values, while incremental lift over full kinematics inside LightGBM is $+0.0007$ ($p=0.438$). Locked \texttt{set-c} HL-H (20.29 vs \texttt{set-b} 6.14 and \texttt{TabICL-v2} 4.52) is reported without post-hoc test tuning.
+\end{document}

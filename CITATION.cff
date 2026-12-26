@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use BW-ICU-PRISM or its verification artifacts, please cite this work."
+title: "BW-ICU-PRISM: Irregular Physiological Kinematics, Informative Missingness-Intensity, Five-Family Stacking, and Mondrian Conformal Risk Triage on Official PhysioNet Challenge 2012"
+type: software
+authors:
+  - family-names: Coleman
+    given-names: Theo
+    affiliation: "BespokeWorks AI Ltd, Birmingham, United Kingdom"
+repository-code: "https://github.com/c1theo/BW-ICU-PRISM"
+url: "https://bespokeworks.ai"
+date-released: "2026-12-26"
+license: MIT
+keywords:
+  - PhysioNet 2012
+  - ICU mortality prediction
+  - irregular clinical time series
+  - GRU-D
+  - TabICL
+  - Mondrian conformal prediction
+  - clinical risk triage
